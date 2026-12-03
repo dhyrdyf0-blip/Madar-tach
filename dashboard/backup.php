@@ -1,3 +1,8 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__ . '/../app/session.php';
+$role = requireDashboardRole(true);
+?>
 <!doctype html>
 <html lang="ar" dir="rtl" data-theme="light">
   <head>
@@ -11,28 +16,32 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/styles/shared/brand.css" />
-    <link rel="stylesheet" href="/styles/dashboard/dashboard.css" />
-    <script src="/scripts/shared/site-data.js" defer></script>
-    <script src="/scripts/dashboard/language.js" defer></script>
-    <script src="/scripts/dashboard/dashboard.js" defer></script>
+    <link rel="stylesheet" href="../styles/shared/brand.css" />
+    <link rel="stylesheet" href="../styles/dashboard/dashboard.css" />
+    <script src="../scripts/shared/site-data.js" defer></script>
+    <script src="../scripts/dashboard/language.js" defer></script>
+    <script src="../scripts/dashboard/dashboard.js" defer></script>
   </head>
-  <body data-page="backup">
+  <body data-role="<?= escape($role) ?>" data-page="backup">
     <aside id="sidebar">
       <a class="logo" href="../index.html"
-        ><img src="/shared/images/img.png" width="160" height="80" alt="مدار تك"
+        ><img src="../shared/images/img.png" width="160" height="80" alt="مدار تك"
       /></a>
       <p class="workspace-label">مساحة الإدارة / MADAR TECH</p>
       <nav aria-label="صفحات لوحة التحكم">
-        <a href="dashboard.html"><span aria-hidden="true">⌂</span>نظرة عامة</a
-        ><a href="programs.html"><span aria-hidden="true">▤</span>البرامج التدريبية</a
-        ><a href="content.html"><span aria-hidden="true">✳</span>محتوى الموقع</a
-        ><a href="identity.html"><span aria-hidden="true">◈</span>الهوية والألوان</a
-        ><a href="contact.html"><span aria-hidden="true">↗</span>معلومات التواصل</a
-        ><a href="backup.html" aria-current="page"
+        <a href="dashboard.php"><span aria-hidden="true">⌂</span>نظرة عامة</a
+        ><a href="programs.php"><span aria-hidden="true">▤</span>البرامج التدريبية</a
+        ><a href="content.php"><span aria-hidden="true">✳</span>محتوى الموقع</a
+        ><?php if ($role === 'admin'): ?><a href="identity.php"><span aria-hidden="true">◈</span>الهوية والألوان</a
+        ><?php endif; ?><?php if ($role === 'admin'): ?><a href="contact.php"><span aria-hidden="true">↗</span>معلومات التواصل</a
+        ><?php endif; ?><?php if ($role === 'admin'): ?><a href="backup.php" aria-current="page"
           ><span aria-hidden="true">↓</span>النسخ الاحتياطية</a
-        >
+        ><?php endif; ?>
       </nav>
+      <form method="post" action="../auth/logout.php">
+        <input type="hidden" name="csrf" value="<?= escape(csrfToken()) ?>">
+        <button class="small-button" type="submit">تسجيل الخروج</button>
+      </form>
       <div class="sidebar-bottom">
         <p>راجع موقعك كما يراه زوارك.</p>
         <a href="../index.html" target="madar-preview">معاينة الموقع ↗</a>

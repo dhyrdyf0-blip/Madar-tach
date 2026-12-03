@@ -212,31 +212,31 @@
     const g = createElement('div', 'quick-grid');
     for (const [href, icon, title, body] of [
       [
-        'programs.html',
+        'programs.php',
         '▤',
         translateDashboard('برامجك، في مكان واحد'),
         translateDashboard('أضف البرامج وحرّر تفاصيلها وحالة ظهورها.'),
       ],
       [
-        'content.html',
+        'content.php',
         '✳',
         translateDashboard('محتوى يصنع الفرق'),
         translateDashboard('عدّل الواجهة والأقسام، ورتّب قصتك كما تريد.'),
       ],
       [
-        'identity.html',
+        'identity.php',
         '◈',
         translateDashboard('هوية تشبه مدار تك'),
         translateDashboard('لوحة ألوان موحدة واسم ووصف للمؤسسة.'),
       ],
       [
-        'contact.html',
+        'contact.php',
         '↗',
         translateDashboard('تواصل أسهل'),
         translateDashboard('اضبط البريد وواتساب والعنوان.'),
       ],
     ]) {
-      if (document.body.dataset.role === 'editor' && ['identity.html', 'contact.html'].includes(href)) {
+      if (document.body.dataset.role === 'editor' && ['identity.php', 'contact.php'].includes(href)) {
         continue;
       }
       const a = createLink('', href, 'quick-card');
