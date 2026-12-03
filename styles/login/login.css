@@ -44,13 +44,31 @@ button {
 }
 
 .password-field {
-  display: flex;
-  gap: .5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 2.75rem;
+  align-items: center;
+  padding: .125rem;
+  border: 1px solid var(--muted);
+  border-radius: .5rem;
+  background: var(--panel);
 }
 
 .password-field input {
-  flex: 1;
+  width: 100%;
   min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+}
+
+.password-field:has(input:focus-visible) {
+  outline: 3px solid var(--lime);
+  box-shadow: 0 0 0 5px var(--navy);
+}
+
+.password-field input:focus-visible {
+  outline: 0;
+  box-shadow: none;
 }
 
 .password-field input::-ms-reveal {
@@ -60,15 +78,26 @@ button {
 .password-toggle {
   display: grid;
   place-items: center;
-  flex: 0 0 3rem;
-  min-height: 3rem;
+  width: 2.75rem;
+  height: 2.75rem;
   padding: 0;
-  background: var(--panel);
-  color: var(--ink);
+  border: 0;
+  background: var(--soft);
+  color: var(--navy);
+}
+
+.password-toggle svg {
+  display: block;
+}
+
+.password-toggle:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: -2px;
+  box-shadow: none;
 }
 
 .password-toggle:hover {
-  background: var(--soft);
+  background: var(--lime);
 }
 
 button[type='submit'] {

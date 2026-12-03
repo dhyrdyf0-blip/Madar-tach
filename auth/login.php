@@ -77,9 +77,9 @@ try {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../styles/shared/brand.css">
-  <link rel="stylesheet" href="../styles/login/login.css">
+  <link rel="stylesheet" href="../styles/login/login.css?v=2">
   <?php if ($available && !$setup): ?>
-    <script src="../scripts/login/login.js" defer></script>
+    <script src="../scripts/login/login.js?v=2" defer></script>
   <?php endif; ?>
 </head>
 <body>
@@ -106,12 +106,12 @@ try {
           <div class="password-field">
             <input id="password" name="password" type="password" autocomplete="current-password" required>
             <button id="toggle-password" class="password-toggle" type="button" aria-controls="password" aria-label="إظهار كلمة المرور">
-              <svg id="eye-open" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
-                <circle cx="12" cy="12" r="3" />
+              <svg id="eye-open" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 12c2.4-4.2 5.7-6.5 10-6.5s7.6 2.3 10 6.5c-2.4 4.2-5.7 6.5-10 6.5S4.4 16.2 2 12Z" />
+                <circle cx="12" cy="12" r="2.75" />
               </svg>
-              <svg id="eye-closed" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
-                <path d="M10.7 5.1A11 11 0 0 1 12 5c6.5 0 10 7 10 7a17.3 17.3 0 0 1-2.6 3.4M6.1 6.1A17.5 17.5 0 0 0 2 12s3.5 7 10 7a10 10 0 0 0 5.9-1.9M9.9 9.9a3 3 0 0 0 4.2 4.2M3 3l18 18" />
+              <svg id="eye-closed" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                <path d="M5.5 7.5A16.8 16.8 0 0 0 2 12c2.4 4.2 5.7 6.5 10 6.5a10.4 10.4 0 0 0 4.4-.9M10 5.7a11.8 11.8 0 0 1 2-.2c4.3 0 7.6 2.3 10 6.5a17.8 17.8 0 0 1-2.4 3.3M3 3l18 18" />
               </svg>
             </button>
           </div>
