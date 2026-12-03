@@ -236,6 +236,9 @@
         translateDashboard('اضبط البريد وواتساب والعنوان.'),
       ],
     ]) {
+      if (document.body.dataset.role === 'editor' && ['identity.html', 'contact.html'].includes(href)) {
+        continue;
+      }
       const a = createLink('', href, 'quick-card');
       a.append(
         createElement('span', 'quick-icon', icon),
@@ -397,7 +400,11 @@
             : translateDashboard('البطاقات'),
         ),
       );
-      section.items.forEach((item, n) => {
+      const cards = createElement('div');
+      const more = createElement('div');
+      body.append(cards, more);
+      siteStore.appendNewestInBatches(section.items, more, (item, position) => {
+        const n = section.items.indexOf(item);
         const card = createElement('article', 'item-editor');
         const tools = createElement('div', 'actions');
         tools.append(
@@ -407,7 +414,7 @@
             (section.type === 'programs'
               ? translateDashboard('برنامج ')
               : translateDashboard('بطاقة ')) +
-              (n + 1),
+              (position + 1),
           ),
           createVisibilityToggle(
             translateDashboard('ظاهر'),
@@ -428,8 +435,8 @@
         card.append(tools);
         addBilingualFields(card, translateDashboard('العنوان'), item.title);
         addBilingualFields(card, translateDashboard('المحتوى'), item.body, true);
-        body.append(card);
-      });
+        cards.append(card);
+      }, dashboardLocale.language === 'ar' ? 'عرض المزيد' : 'Show more');
       const add = createButton(
         section.type === 'programs'
           ? translateDashboard('＋ إضافة برنامج')
@@ -629,6 +636,7 @@
     openIds =
       openIds ||
       new Set([...document.querySelectorAll('details[open]')].map((x) => x.dataset.id));
+    siteStore.clearLazyLists();
     getElement('editor').replaceChildren();
     if (currentPage === 'overview') {
       renderOverview();

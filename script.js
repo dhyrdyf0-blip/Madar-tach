@@ -305,7 +305,7 @@
             : 'cards-grid',
       );
       const icons = ['⌘', '◈', '▤', '✳'];
-      items.forEach((item, i) => {
+      const renderItem = (item, i) => {
         if (sectionData.type === 'features') {
           const li = createElement('li');
           const d = createElement('div');
@@ -345,8 +345,16 @@
           );
         }
         grid.append(card);
-      });
+      };
       wrap.append(grid);
+      if (sectionData.type === 'programs' || sectionData.type === 'cards') {
+        const more = createElement('div');
+        wrap.append(more);
+        siteStore.appendNewestInBatches(items, more, renderItem,
+          currentLanguage === 'ar' ? 'عرض المزيد' : 'Show more');
+      } else {
+        items.forEach(renderItem);
+      }
       if (!items.length && sectionData.type === 'programs') {
         wrap.append(createElement('p', 'empty', translations[currentLanguage].empty));
       }
@@ -408,6 +416,7 @@
         createElement('span', '', text),
       ),
     );
+    siteStore.clearLazyLists();
     getElement('sections').replaceChildren(...getPublishedSections().map(createSection));
     animateVisibleSections();
     getElement('footerTagline').textContent = translate(siteSettings.tagline);

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>تسجيل الدخول | مدار تك</title>
+  <link rel="stylesheet" href="/brand.css">
+  <link rel="stylesheet" href="/login.css">
+  <script src="/login.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>تسجيل الدخول</h1>
+    <!-- login-status -->
+    <form method="post" action="/dashboard/login">
+      <label for="username">اسم المستخدم</label>
+      <input id="username" name="username" autocomplete="username" maxlength="32" required>
+      <label for="password">كلمة المرور</label>
+      <div class="password-field">
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button id="toggle-password" type="button" aria-controls="password" aria-label="إظهار كلمة المرور" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
+            <circle cx="12" cy="12" r="3" />
+            <path id="eye-slash" d="M3 3l18 18" visibility="hidden" />
+          </svg>
+        </button>
+      </div>
+      <button type="submit">دخول</button>
+    </form>
+    <a href="/">الصفحة الرئيسية</a>
+  </main>
+</body>
+</html>

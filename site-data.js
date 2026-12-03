@@ -361,6 +361,43 @@
       (Math.min(firstLuminance, secondLuminance) + 0.05)
     );
   }
+  const lazyObservers = new Set();
+  function clearLazyLists() {
+    for (const observer of lazyObservers) observer.disconnect();
+    lazyObservers.clear();
+  }
+  function appendNewestInBatches(items, sentinel, renderItem, label) {
+    const newestFirst = Array.from(items).reverse();
+    let count = 0;
+    let observer;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'small-button';
+    button.textContent = label;
+    function appendBatch() {
+      const end = Math.min(count + 10, newestFirst.length);
+      for (; count < end; count++) renderItem(newestFirst[count], count);
+      if (count === newestFirst.length) {
+        if (observer) observer.disconnect();
+        lazyObservers.delete(observer);
+        button.remove();
+      } else if (observer) {
+        observer.unobserve(button);
+        observer.observe(button);
+      }
+    }
+    appendBatch();
+    if (count === newestFirst.length) return;
+    sentinel.append(button);
+    button.addEventListener('click', appendBatch);
+    if (typeof IntersectionObserver === 'function') {
+      observer = new IntersectionObserver((entries) => {
+        if (entries.some(entry => entry.isIntersecting) && button.isConnected) appendBatch();
+      }, { rootMargin: '160px 0px' });
+      lazyObservers.add(observer);
+      observer.observe(button);
+    }
+  }
   // واجهة مشتركة: تبقى أسماء هذه الخصائص ثابتة لبقية الملفات.
   window.MadarSite = {
     key: storageKey,
@@ -376,5 +413,7 @@
     apply: applyAppearance,
     translate: translateText,
     contrast: getContrastRatio,
+    appendNewestInBatches,
+    clearLazyLists,
   };
 })();
