@@ -13,27 +13,40 @@ const sessionLifetime = 8 * 60 * 60 * 1000;
 const secure = process.env.MADAR_SECURE_COOKIE === '1' ? '; Secure' : '';
 const dashboard = '/dashboard/dashboard.html';
 const login = '/dashboard/login';
+const publicAssets = [
+  'styles/site/homepage.css',
+  'scripts/site/homepage.js',
+  'styles/shared/brand.css',
+  'scripts/shared/site-data.js',
+  'styles/dashboard/dashboard.css',
+  'scripts/dashboard/dashboard.js',
+  'scripts/dashboard/language.js',
+  'styles/login/login.css',
+  'scripts/login/login.js',
+  'shared/images/img.png',
+];
+
 const staticFiles = new Map([
+  ...publicAssets.map(file => [`/${file}`, file]),
   ['/', 'site/index.html'],
   ['/index.html', 'site/index.html'],
-  ['/site/homepage.css', 'site/homepage.css'],
-  ['/site/homepage.js', 'site/homepage.js'],
-  ['/shared/brand.css', 'shared/brand.css'],
-  ['/shared/site-data.js', 'shared/site-data.js'],
-  ['/shared/images/img.png', 'shared/images/img.png'],
-  ['/dashboard/dashboard.css', 'dashboard/dashboard.css'],
-  ['/dashboard/dashboard.js', 'dashboard/dashboard.js'],
-  ['/dashboard/language.js', 'dashboard/language.js'],
-  ['/login/login.css', 'login/login.css'],
-  ['/login/login.js', 'login/login.js'],
-  // Keep existing asset URLs working after the file moves.
-  ['/style.css', 'site/homepage.css'],
-  ['/script.js', 'site/homepage.js'],
-  ['/brand.css', 'shared/brand.css'],
-  ['/site-data.js', 'shared/site-data.js'],
+  // Keep previously published asset URLs working.
+  ['/site/homepage.css', 'styles/site/homepage.css'],
+  ['/site/homepage.js', 'scripts/site/homepage.js'],
+  ['/shared/brand.css', 'styles/shared/brand.css'],
+  ['/shared/site-data.js', 'scripts/shared/site-data.js'],
+  ['/dashboard/dashboard.css', 'styles/dashboard/dashboard.css'],
+  ['/dashboard/dashboard.js', 'scripts/dashboard/dashboard.js'],
+  ['/dashboard/language.js', 'scripts/dashboard/language.js'],
+  ['/login/login.css', 'styles/login/login.css'],
+  ['/login/login.js', 'scripts/login/login.js'],
+  ['/style.css', 'styles/site/homepage.css'],
+  ['/script.js', 'scripts/site/homepage.js'],
+  ['/brand.css', 'styles/shared/brand.css'],
+  ['/site-data.js', 'scripts/shared/site-data.js'],
   ['/img.png', 'shared/images/img.png'],
-  ['/login.css', 'login/login.css'],
-  ['/login.js', 'login/login.js'],
+  ['/login.css', 'styles/login/login.css'],
+  ['/login.js', 'scripts/login/login.js'],
 ]);
 const pages = ['dashboard', 'programs', 'content', 'identity', 'contact', 'backup'];
 const editorPages = ['dashboard', 'programs', 'content'];
