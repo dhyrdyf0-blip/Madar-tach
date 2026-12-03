@@ -1,29 +1,29 @@
 # دليل تعديل أكواد مدار تك
 
-المشروع HTML وCSS وJavaScript عادي، دون إطار عمل أو خطوة بناء. افتح index.html عبر Live Server.
+المشروع HTML وCSS وJavaScript عادي، دون إطار عمل أو خطوة بناء. شغّل `node server/index.cjs` من جذر المشروع وافتح `http://127.0.0.1:8000/`.
 
 ## أين أعدّل؟
 
 | المطلوب | الملف |
 | --- | --- |
-| النصوص والأقسام الافتراضية | site-data.js داخل defaultSettings |
-| ألوان الهوية ومتغيرات الفاتح والداكن | brand.css |
-| شكل الصفحة الرئيسية والموبايل | style.css |
-| HTML الأساسي للصفحة الرئيسية | index.html |
-| الترجمة وأزرار الواجهة وعرض الأقسام | script.js |
-| شكل لوحة التحكم والتمرير والقائمة | dashboard/dashboard.css |
-| حفظ وتحرير بيانات الداشبورد | dashboard/dashboard.js |
-| عنوان أو قائمة صفحة إدارية | ملف HTML الخاص بها داخل dashboard |
+| النصوص والأقسام الافتراضية | `public/shared/site-data.js` داخل `defaultSettings` |
+| ألوان الهوية ومتغيرات الفاتح والداكن | `public/shared/brand.css` |
+| شكل الصفحة الرئيسية والموبايل | `public/site/homepage.css` |
+| HTML الأساسي للصفحة الرئيسية | `public/site/index.html` |
+| الترجمة وأزرار الواجهة وعرض الأقسام | `public/site/homepage.js` |
+| شكل لوحة التحكم والتمرير والقائمة | `public/dashboard/dashboard.css` |
+| حفظ وتحرير بيانات لوحة التحكم | `public/dashboard/dashboard.js` |
+| عنوان أو قائمة صفحة إدارية | قالب HTML الخاص بها في `server/views/dashboard/` |
 
 ## قراءة JavaScript
 
-- renderHomepage في script.js تحدّث الصفحة الرئيسية من البيانات الحالية.
+- renderHomepage في `public/site/homepage.js` تحدّث الصفحة الرئيسية من البيانات الحالية.
 - createSection تعرض القسم حسب نوعه.
-- renderPage في dashboard/dashboard.js تختار صفحة الإدارة الحالية من data-page في HTML.
+- renderPage في `public/dashboard/dashboard.js` تختار صفحة الإدارة الحالية من data-page في HTML.
 - renderOverview وrenderIdentity وrenderContact وrenderContentSections وrenderBackup تعرض محتوى صفحات الإدارة.
 - createSectionEditor تبني حقول القسم وبطاقاته.
 - saveChanges تتحقق من البيانات وتحفظها، وscheduleSave تنتظر 450 مللي ثانية بعد الكتابة.
-- isValidSite وisValidSection وisValidCard في site-data.js تتحقق من البيانات على مستويات منفصلة.
+- isValidSite وisValidSection وisValidCard في `public/shared/site-data.js` تتحقق من البيانات على مستويات منفصلة.
 
 ## البيانات المشتركة
 
@@ -44,6 +44,6 @@ MadarSite.save(settings);
 
 الداشبورد يحفظ في المتصفح فقط. البيانات المحفوظة تتقدم على defaultSettings، لذلك قد لا يظهر تعديل النصوص الافتراضية في متصفح سبق حفظ بياناته. صدّر نسخة احتياطية قبل استعادة الافتراضي أو مسح بيانات الموقع.
 
-ملف programs.js خاص بالتوافق القديم ولا تحمّله الصفحات الحالية. النسخة الحالية تعتمد site-data.js.
+ملف `legacy/programs.js` محفوظ للتوافق القديم. تستخدم الصفحات الحالية `public/shared/site-data.js`.
 
 الأدوات المستخدمة لتنسيق وفحص التعديل ليست اعتمادًا مطلوبًا لتشغيل الموقع؛ لا تحتاج تثبيت حزم لتشغيله.
