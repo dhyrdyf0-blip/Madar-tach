@@ -32,10 +32,15 @@ function csrfToken(): string
     return $_SESSION['csrf'] ??= bin2hex(random_bytes(32));
 }
 
-function verifyCsrf(): void
+function hasValidCsrfToken(): bool
 {
     $token = $_POST['csrf'] ?? null;
-    if (!is_string($token) || !hash_equals(csrfToken(), $token)) {
+    return is_string($token) && hash_equals(csrfToken(), $token);
+}
+
+function verifyCsrf(): void
+{
+    if (!hasValidCsrfToken()) {
         http_response_code(403);
         exit('الطلب غير صالح. أعد تحميل الصفحة.');
     }

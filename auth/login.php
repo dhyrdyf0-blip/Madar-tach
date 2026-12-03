@@ -18,8 +18,10 @@ try {
     if (!$available) {
         http_response_code(403);
         $message = 'افتح هذه الصفحة من الجهاز الذي يشغّل XAMPP لإعداد الحسابات.';
+    } elseif ($_SERVER['REQUEST_METHOD'] === 'POST' && !hasValidCsrfToken()) {
+        http_response_code(403);
+        $message = 'الطلب غير صالح. أعد تحميل الصفحة.';
     } elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
-        verifyCsrf();
         if ($setup) {
             $admin = $_POST['admin_password'] ?? null;
             $editor = $_POST['editor_password'] ?? null;
@@ -71,6 +73,9 @@ try {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>تسجيل الدخول | مدار تك</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../styles/shared/brand.css">
   <link rel="stylesheet" href="../styles/login/login.css">
   <?php if ($available && !$setup): ?>
@@ -81,9 +86,9 @@ try {
   <main>
     <h1><?= $setup ? 'إعداد حسابات لوحة التحكم' : 'تسجيل الدخول' ?></h1>
     <?php if ($message !== ''): ?>
-      <p role="alert"><?= escape($message) ?></p>
+      <p class="login-notice login-notice--error" role="alert"><?= escape($message) ?></p>
     <?php elseif (!$setup && ($_GET['setup'] ?? '') === 'done'): ?>
-      <p role="status">تم إنشاء الحسابين. سجّل الدخول بكلمة المرور التي اخترتها.</p>
+      <p class="login-notice" role="status">تم إنشاء الحسابين. سجّل الدخول بكلمة المرور التي اخترتها.</p>
     <?php endif; ?>
     <?php if ($available): ?>
       <form method="post" action="login.php">
@@ -100,11 +105,13 @@ try {
           <label for="password">كلمة المرور</label>
           <div class="password-field">
             <input id="password" name="password" type="password" autocomplete="current-password" required>
-            <button id="toggle-password" type="button" aria-controls="password" aria-label="إظهار كلمة المرور" aria-pressed="false">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M2 12s3.5-7 10-7 10 7 10 7S2 12 2 12Z" />
+            <button id="toggle-password" class="password-toggle" type="button" aria-controls="password" aria-label="إظهار كلمة المرور">
+              <svg id="eye-open" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
                 <circle cx="12" cy="12" r="3" />
-                <path id="eye-slash" d="M3 3l18 18" visibility="hidden" />
+              </svg>
+              <svg id="eye-closed" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                <path d="M10.7 5.1A11 11 0 0 1 12 5c6.5 0 10 7 10 7a17.3 17.3 0 0 1-2.6 3.4M6.1 6.1A17.5 17.5 0 0 0 2 12s3.5 7 10 7a10 10 0 0 0 5.9-1.9M9.9 9.9a3 3 0 0 0 4.2 4.2M3 3l18 18" />
               </svg>
             </button>
           </div>
